@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const API = 'http://localhost:5000/api';
+const API = import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -172,7 +172,7 @@ export default function App() {
           </div>
 
           <div style={styles.footerCopyright}>
-            © 2026 Apex Institute of Technology. All Rights Reserved.
+            © 2026 ABC Institute of Technology. All Rights Reserved.
           </div>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function App() {
         {/* Top Navbar */}
         <div style={styles.navbar}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={styles.miniLogo}>Apex</div>
+            <div style={styles.miniLogo}>ABC</div>
             <div>
               <h2 style={{ margin: 0, color: '#0f172a', fontSize: '19px' }}>
                 Welcome, {user.name}

@@ -6,7 +6,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = new sqlite3.Database('./portal.db');
+// Use in-memory SQLite on Vercel, local file when running on your PC
+const dbPath = process.env.VERCEL ? ':memory:' : './portal.db';
+const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
   db.run(`CREATE TABLE IF NOT EXISTS users (
@@ -31,7 +33,7 @@ db.serialize(() => {
   )`);
 
   db.get("SELECT COUNT(*) as count FROM users", (err, row) => {
-    if (row.count === 0) {
+    if (row && row.count === 0) {
       db.run(`INSERT INTO users (username, password, role, name, roll_no, department) 
               VALUES ('admin', 'admin123', 'admin', 'Dr. Sharma (HOD)', 'FAC01', 'Administration')`);
 
@@ -137,4 +139,9 @@ app.delete('/api/students/:id', (req, res) => {
   });
 });
 
-app.listen(5000, () => console.log('Server running on http://localhost:5000'));
+// Run locally with node server.js, export for Vercel serverless
+if (!process.env.VERCEL) {
+  app.listen(5000, () => console.log('Server running on http://localhost:5000'));
+}
+
+module.exports = app;
